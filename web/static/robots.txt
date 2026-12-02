@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /studio
+Disallow: /en/studio
+Disallow: /ta/studio
 
 Sitemap: https://thaavaram.co.in/sitemap.xml
