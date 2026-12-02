@@ -113,10 +113,15 @@
 		padding: 10px 10px 10px 10px;
 		margin-bottom: clamp(48px, 6vw, 88px);
 		border-radius: 999px;
-		background: rgb(18 18 15 / 0.72);
-		backdrop-filter: blur(14px);
-		-webkit-backdrop-filter: blur(14px);
+		/* Solid so the cards scrolling underneath never show through. */
+		background: var(--ink-raised);
 		border: 1px solid var(--line-ink);
+		box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.85);
+		transition: top 0.5s var(--ease-out);
+	}
+	/* While the header is tucked away, the bar takes its place at the top. */
+	:global(html[data-header-hidden]) .bar {
+		top: 12px;
 	}
 	.filters {
 		display: flex;

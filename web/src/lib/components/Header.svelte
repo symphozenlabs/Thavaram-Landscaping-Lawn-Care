@@ -31,8 +31,10 @@
 	function onscroll() {
 		const y = window.scrollY;
 		scrolled = y > 40;
-		hidden = !open && y > 400 && y > lastY + 2;
-		if (y < lastY - 2) hidden = false;
+		// Hide on a real downward scroll, show on an upward one; tiny movements
+		// (e.g. the tail of a smooth scroll) keep the current state.
+		if (open || y <= 400 || y < lastY - 2) hidden = false;
+		else if (y > lastY + 2) hidden = true;
 		lastY = y;
 	}
 
@@ -48,6 +50,12 @@
 	afterNavigate(() => {
 		if (open) toggle(false);
 		hidden = false;
+	});
+
+	// Let sticky elements (e.g. the projects filter bar) follow the header.
+	$effect(() => {
+		document.documentElement.toggleAttribute('data-header-hidden', hidden);
+		return () => document.documentElement.removeAttribute('data-header-hidden');
 	});
 </script>
 
