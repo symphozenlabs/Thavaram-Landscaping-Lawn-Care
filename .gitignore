@@ -22,3 +22,6 @@ vite.config.*.timestamp-*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Office photos (kept locally, not in the repo)
+office/
