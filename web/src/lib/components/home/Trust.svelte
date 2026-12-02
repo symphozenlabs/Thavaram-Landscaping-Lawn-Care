@@ -1,16 +1,23 @@
 <script lang="ts">
 	import { getI18n } from '#lib/i18n/index.ts';
 	import { countUp, reveal } from '#lib/motion/attachments.ts';
-	import type { Client, SiteSettings, Testimonial } from '#lib/content/types.ts';
+	import type { Client, GoogleReviews as GoogleReviewsData, SiteSettings, Testimonial } from '#lib/content/types.ts';
 	import { sectors } from '#lib/content/seed.ts';
 	import Heading from '../Heading.svelte';
 	import Eyebrow from '../Eyebrow.svelte';
 	import Button from '../Button.svelte';
 	import Icon from '../Icon.svelte';
+	import GoogleReviews from '../GoogleReviews.svelte';
 
-	type Props = { clients: Client[]; testimonials: Testimonial[]; settings: SiteSettings };
-	let { clients, testimonials, settings }: Props = $props();
+	type Props = { clients: Client[]; testimonials: Testimonial[]; settings: SiteSettings; google?: GoogleReviewsData | null };
+	let { clients, testimonials, settings, google = null }: Props = $props();
 	const i18n = getI18n();
+
+	// Live Google data (when configured) replaces the hand-entered rating.
+	const live = $derived(google && google.count > 0 ? google : null);
+	const stats = $derived(
+		i18n.t.trust.stats.map((s, i) => (i === 1 && live ? { ...s, value: live.rating.toFixed(1) } : s))
+	);
 
 	const names = $derived([...clients.map((c) => c.name), ...sectors.map((s) => i18n.l(s))]);
 </script>
@@ -24,7 +31,7 @@
 		</div>
 
 		<dl class="stats" {@attach reveal({ stagger: true })}>
-			{#each i18n.t.trust.stats as stat (stat.label)}
+			{#each stats as stat (stat.label)}
 				<div class="stat">
 					<dt class="sr-only">{stat.label}</dt>
 					<dd class="value num" {@attach countUp(stat.value)}>{stat.value}</dd>
@@ -49,6 +56,12 @@
 	</div>
 
 	<div class="shell bottom">
+		{#if live}
+			<div class="google-head">
+				<Heading id="google-reviews-title" class="h3 g-title" text={i18n.t.trust.googleTitle} />
+			</div>
+			<GoogleReviews data={live} />
+		{:else}
 		{#if testimonials.length}
 			<ul class="quotes" {@attach reveal({ stagger: true })}>
 				{#each testimonials as q, i (i)}
@@ -76,6 +89,7 @@
 				<Button href={settings.instagram} external variant="ghost" icon="arrow-up-right">{settings.instagramHandle}</Button>
 			</div>
 		</div>
+		{/if}
 	</div>
 </section>
 
@@ -162,6 +176,9 @@
 		}
 	}
 
+	.google-head {
+		margin-bottom: clamp(20px, 2.6vw, 32px);
+	}
 	.quotes {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

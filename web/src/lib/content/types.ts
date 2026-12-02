@@ -73,3 +73,24 @@ export type SiteContent = {
 	/** Featured before/after pair for the home page. */
 	transformation?: { before: Picture; after: Picture; title?: Localized };
 };
+
+/** Live Google reviews (Places API), see src/lib/server/reviews.ts. */
+export type GoogleReview = {
+	author: string;
+	authorUrl?: string;
+	photo?: string;
+	rating: number;
+	text: string;
+	/** Localised relative time from Google, e.g. "2 months ago". */
+	when: string;
+	publishTime?: string;
+	url?: string;
+};
+
+export type GoogleReviews = {
+	rating: number;
+	count: number;
+	mapsUrl?: string;
+	writeReviewUrl: string;
+	reviews: GoogleReview[];
+};

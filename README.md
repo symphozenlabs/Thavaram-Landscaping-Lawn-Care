@@ -38,9 +38,25 @@ renders the bundled bilingual content in `src/lib/content/seed.ts` and the photo
 | `SANITY_API_TOKEN` | Saving contact-form enquiries (server only, **Editor** token) | unset → enquiries are logged only |
 | `PUBLIC_SITE_URL` | Canonical / hreflang / sitemap URLs | `https://thaavaram.co.in` |
 | `SANITY_STUDIO_URL` | Where `/studio` sends editors | `https://thavaram.sanity.studio` |
+| `GOOGLE_PLACES_API_KEY` | Live Google reviews (server only, Places API (New)) | unset → static reviews card |
+| `GOOGLE_PLACE_ID` | The Thavaram Google Maps listing (`ChIJ…`) | unset → static reviews card |
 
 Content is cached in memory for 60 s, so edits in the Studio appear within a minute.
 If Sanity is unreachable, the site quietly falls back to the seed content.
+
+### Google reviews
+
+With `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` set, the home page shows the live Google
+rating, review count and the top 5 reviews (Places API (New) Place Details, fetched on the
+server, cached for 1 hour per language). Without them, or if Google is unreachable, the page
+shows the static reviews card instead. Google returns at most 5 reviews and picks them itself.
+
+1. In Google Cloud Console: create a project, enable billing and **Places API (New)**.
+2. Create an API key and restrict it to *Places API (New)* (API restrictions). Do not add a
+   website restriction: the key is used from the server, not the browser.
+3. Find the Place ID with the [Place ID finder](https://developers.google.com/maps/documentation/places/web-service/place-id)
+   (search "Thavaram Landscaping").
+4. Add both to `web/.env` and to the Vercel project's Environment Variables, then redeploy.
 
 ### Deploying to Vercel
 

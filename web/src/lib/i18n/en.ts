@@ -152,7 +152,13 @@ export const en = {
 		clientsLabel: 'Clients & collaborators',
 		reviewsTitle: 'Read what our clients say',
 		reviewsText: 'Every review on Google is from a real Thavaram client.',
-		reviewsCta: 'Open Google reviews'
+		reviewsCta: 'Open Google reviews',
+		googleTitle: 'What clients say *on Google.*',
+		basedOn: 'Based on {count} Google reviews',
+		readMore: 'Read on Google',
+		writeReview: 'Write a review',
+		source: 'Reviews from Google Maps',
+		starsLabel: '{rating} out of 5 stars'
 	},
 	instagram: {
 		eyebrow: 'Follow the work',

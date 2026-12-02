@@ -87,7 +87,7 @@
 
 <ProjectsRail projects={featured} />
 <Process />
-<Trust clients={content.clients} testimonials={content.testimonials} settings={content.settings} />
+<Trust clients={content.clients} testimonials={content.testimonials} settings={content.settings} google={data.googleReviews} />
 <ContactBand settings={content.settings} />
 
 <style>
