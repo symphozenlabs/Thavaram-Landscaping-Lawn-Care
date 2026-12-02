@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets (keep the .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Build output
+web/.svelte-kit/
+web/build/
+web/.output/
+web/.vercel/
+web/.netlify/
+studio/dist/
+studio/.sanity/
+
+# Vite
+vite.config.*.timestamp-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini

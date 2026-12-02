@@ -1,0 +1,25 @@
+{
+  "name": "thavaram-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/sanity/bin/sanity dev",
+    "build": "node ./node_modules/sanity/bin/sanity build",
+    "deploy": "node ./node_modules/sanity/bin/sanity deploy",
+    "deploy-graphql": "node ./node_modules/sanity/bin/sanity graphql deploy",
+    "import-seed": "node ./node_modules/sanity/bin/sanity exec scripts/import-seed.ts --with-user-token"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.0",
+    "@sanity/vision": "^6.26.0",
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.26.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.0"
+  }
+}

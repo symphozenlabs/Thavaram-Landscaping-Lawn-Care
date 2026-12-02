@@ -1,0 +1,117 @@
+# Thavaram — தாவரம்
+
+Bilingual (English / Tamil) website for **Thavaram Landscaping & Lawn Care**, Salem.
+SvelteKit front end + Sanity CMS, with generated sikku-kolam line art throughout.
+
+```
+web/     SvelteKit 3 site (Svelte 5, GSAP + Lenis motion, i18n)
+studio/  Sanity Studio (content editing + contact-form enquiries)
+assets/  Original photos and logo used to build the site
+```
+
+> **Folder name note:** the `&` in this folder's path breaks npm's Windows `.cmd`
+> shims, so every `package.json` script calls `node ./node_modules/...` directly.
+> `npm run <script>` works as normal; just avoid `npx` inside this folder.
+
+---
+
+## 1. Website (`web/`)
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:5173  (redirects to /en or /ta)
+npm run check      # type-check
+npm run build      # production build
+```
+
+It runs **without any configuration**: until a Sanity project is connected, the site
+renders the bundled bilingual content in `src/lib/content/seed.ts` and the photos in
+`static/images/`.
+
+### Environment variables (`web/.env`)
+
+| Variable | Needed for | Default |
+| --- | --- | --- |
+| `PUBLIC_SANITY_PROJECT_ID` | Reading content from Sanity | unset → seed content |
+| `PUBLIC_SANITY_DATASET` | Sanity dataset | `production` |
+| `SANITY_API_TOKEN` | Saving contact-form enquiries (server only, **Editor** token) | unset → enquiries are logged only |
+| `PUBLIC_SITE_URL` | Canonical / hreflang / sitemap URLs | `https://thaavaram.co.in` |
+
+Content is cached in memory for 60 s, so edits in the Studio appear within a minute.
+If Sanity is unreachable, the site quietly falls back to the seed content.
+
+### Deploying
+
+`adapter-auto` is installed. On Vercel / Netlify / Cloudflare it is detected
+automatically; for a plain Node server swap in `@sveltejs/adapter-node`.
+The contact form needs server rendering, so don't use a static adapter.
+
+### How the languages work
+
+- Every page lives under `/en/...` and `/ta/...` (`src/routes/[lang=lang]/`).
+  `/` redirects using the visitor's saved choice (cookie), then their browser language.
+- UI strings: `src/lib/i18n/en.ts` is the source of truth and `ta.ts` is type-checked
+  against it, so a missing Tamil string fails `npm run check`.
+- CMS fields are `{ en, ta }` objects. Tamil falls back to English when it's empty.
+- Each page emits `hreflang` alternates, `<html lang>` is set server-side, and
+  `/sitemap.xml` lists both languages.
+- Tamil gets its own typefaces (Noto Serif Tamil / Anek Tamil) and looser line-heights
+  (`:root:lang(ta)` in `src/app.css`).
+
+### Where things are
+
+| What | Where |
+| --- | --- |
+| Kolam generator (sikku mirror-curve, always one unbroken line) | `src/lib/kolam/sikku.ts` |
+| Kolam drawing component (load / in-view / scroll-scrubbed) | `src/lib/components/Kolam.svelte` |
+| Motion helpers (reveal, parallax, magnetic, count-up, word fill) | `src/lib/motion/` |
+| Page transitions (kolam curtain, language-switch curtain) | `src/lib/components/RouteCurtain.svelte` |
+| Contact form action (validation, honeypot, saves to Sanity) | `src/routes/[lang=lang]/contact/+page.server.ts` |
+| Sanity query + mapping | `src/lib/server/content.ts` |
+
+All motion respects `prefers-reduced-motion`, and content is never hidden if
+JavaScript fails.
+
+---
+
+## 2. Sanity Studio (`studio/`)
+
+```bash
+cd studio
+cp .env.example .env     # add SANITY_STUDIO_PROJECT_ID (create one at sanity.io/manage)
+npm install
+npm run dev              # http://localhost:3333
+npm run import-seed      # one-time: imports all current site content + photos
+npm run deploy           # hosts the Studio at https://thavaram.sanity.studio
+```
+
+Then:
+
+1. Put the same project id in `web/.env` as `PUBLIC_SANITY_PROJECT_ID`.
+2. The website reads Sanity from the server, so it needs no CORS entry. Only the Studio
+   does: `http://localhost:3333` (usually added automatically) and the deployed Studio URL.
+   Keep the dataset **public**, because the site reads content without a token.
+3. To store enquiries, create an **Editor** API token and set it as `SANITY_API_TOKEN` in
+   the website's environment. New enquiries appear under **Enquiries**, where you can
+   track their status.
+
+Document types: Site settings (singleton), Projects, Services, Testimonials, Clients
+and Enquiries. Every text field has English and Tamil inputs side by side.
+
+---
+
+## 3. Before launch: content to confirm
+
+- **Project names:** the seed uses descriptive working titles ("Courtyard Water
+  Garden", "Campus Green Corridor"…). Replace them with real project and client names
+  once the client approves.
+- **Tamil copy:** written carefully, but it should be read by a native speaker,
+  especially the headlines and service descriptions.
+- **Testimonials:** none are included on purpose (no invented reviews). The site links
+  to the real Google reviews. Add real quotes in the Studio and they appear on the home page.
+- **Stats** (`3+ years`, `5.0 rating`, `6 sectors`): confirm with the client
+  (`trust.stats` in `src/lib/i18n/*.ts`).
+- **Photos:** all from the client's previous website and office. Higher-resolution
+  originals, especially for the hero arch and project covers, will look sharper.
+- **Address and phone:** taken from the current site. Confirm they are current.

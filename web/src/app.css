@@ -1,0 +1,415 @@
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/noto-serif-tamil/wght.css';
+@import '@fontsource-variable/anek-tamil/wght.css';
+@import 'lenis/dist/lenis.css';
+
+/* ----------------------------------------------------------------------------
+   Tokens — taken from the Thavaram logo (charcoal + gold + ivory star) and the
+   studio walls (cream plaster + brown kolam).
+---------------------------------------------------------------------------- */
+:root {
+	--ink: #1b1b18;
+	--ink-deep: #12120f;
+	--ink-raised: #23231e;
+	--ivory: #f4efe1;
+	--star: #f6f4db;
+	--gold: #dbb671;
+	--gold-deep: #b8914a;
+	--gold-soft: #e9d4a4;
+	--cream: #efe6d4;
+	--cream-deep: #e4d7bf;
+	--kolam: #7a4a2b;
+	--text-dark: #1f1c16;
+	--muted-dark: #5f574a;
+
+	--on-ink-100: rgb(244 239 225 / 1);
+	--on-ink-80: rgb(244 239 225 / 0.8);
+	--on-ink-60: rgb(244 239 225 / 0.62);
+	--on-ink-40: rgb(244 239 225 / 0.42);
+	--line-ink: rgb(244 239 225 / 0.14);
+	--line-cream: rgb(31 28 22 / 0.14);
+
+	--font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+	--font-body: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, sans-serif;
+	--font-tamil-display: 'Noto Serif Tamil Variable', 'Noto Serif Tamil', serif;
+	--font-tamil-body: 'Anek Tamil Variable', 'Anek Tamil', 'Noto Sans Tamil', sans-serif;
+
+	/* Tamil glyphs are larger and taller — scale display type down and open up line-height. */
+	--display-scale: 1;
+	--display-leading: 0.92;
+	--heading-leading: 1.02;
+	--display-tracking: -0.025em;
+
+	--gutter: clamp(20px, 4.2vw, 64px);
+	--max: 1440px;
+	--radius: 28px;
+	--radius-sm: 14px;
+	--header-h: 84px;
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+
+	color-scheme: dark;
+}
+
+:root:lang(ta) {
+	--font-display: var(--font-tamil-display);
+	--font-body: var(--font-tamil-body);
+	--display-scale: 0.62;
+	--display-leading: 1.28;
+	--heading-leading: 1.35;
+	--display-tracking: -0.01em;
+}
+
+/* ----------------------------------------------------------------------------
+   Base
+---------------------------------------------------------------------------- */
+html,
+body {
+	background: var(--ink);
+	color: var(--ivory);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-rendering: optimizeLegibility;
+	scroll-padding-top: var(--header-h);
+}
+
+html.scroll-locked,
+html.scroll-locked body {
+	overflow: hidden;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: clamp(15px, 1.05vw, 17px);
+	line-height: 1.6;
+	letter-spacing: -0.005em;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: clip;
+	min-height: 100svh;
+}
+
+:lang(ta) body {
+	line-height: 1.75;
+	letter-spacing: 0;
+}
+
+img,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+}
+
+img {
+	height: auto;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+::selection {
+	background: rgb(219 182 113 / 0.35);
+	color: var(--ivory);
+}
+
+.theme-cream ::selection {
+	background: rgb(122 74 43 / 0.22);
+	color: var(--text-dark);
+}
+
+:focus-visible {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: fixed;
+	left: 16px;
+	top: 12px;
+	z-index: 1000;
+	padding: 10px 18px;
+	border-radius: 999px;
+	background: var(--gold);
+	color: var(--ink);
+	font-weight: 600;
+	transform: translateY(-160%);
+	transition: transform 0.3s var(--ease-out);
+}
+
+.skip-link:focus {
+	transform: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Layout helpers
+---------------------------------------------------------------------------- */
+.shell {
+	width: 100%;
+	max-width: var(--max);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.section {
+	position: relative;
+	padding-block: clamp(96px, 12vw, 176px);
+}
+
+.theme-ink {
+	background: var(--ink);
+	color: var(--ivory);
+}
+
+.theme-deep {
+	background: var(--ink-deep);
+	color: var(--ivory);
+}
+
+.theme-cream {
+	background: var(--cream);
+	color: var(--text-dark);
+	color-scheme: light;
+}
+
+/* A "sheet" section slides over the previous one with rounded shoulders. */
+.sheet {
+	position: relative;
+	z-index: 2;
+	border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0;
+	margin-top: calc(clamp(28px, 4vw, 56px) * -1);
+}
+
+/* Pulli (kolam dot) texture for cream sections, like a plastered studio wall. */
+.pulli {
+	background-image: radial-gradient(circle, rgb(122 74 43 / 0.16) 1.3px, transparent 1.7px);
+	background-size: 26px 26px;
+	background-position: 13px 13px;
+}
+
+.theme-ink.pulli,
+.theme-deep.pulli {
+	background-image: radial-gradient(circle, rgb(219 182 113 / 0.1) 1.2px, transparent 1.6px);
+}
+
+/* ----------------------------------------------------------------------------
+   Typography
+---------------------------------------------------------------------------- */
+.display {
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: calc(clamp(3.1rem, 8.4vw, 8.8rem) * var(--display-scale));
+	line-height: var(--display-leading);
+	letter-spacing: var(--display-tracking);
+}
+
+.h2 {
+	font-family: var(--font-display);
+	font-weight: 300;
+	font-size: calc(clamp(2.4rem, 5.4vw, 5.4rem) * var(--display-scale) * 1.08);
+	line-height: var(--heading-leading);
+	letter-spacing: var(--display-tracking);
+	text-wrap: balance;
+}
+
+.h3 {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: calc(clamp(1.6rem, 2.6vw, 2.5rem) * (0.25 + var(--display-scale) * 0.75));
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+}
+
+:lang(ta) .h3 {
+	line-height: 1.45;
+}
+
+.display em,
+.h2 em,
+.h3 em {
+	font-style: italic;
+	font-weight: 300;
+	color: var(--gold-soft);
+}
+
+.theme-cream .display em,
+.theme-cream .h2 em,
+.theme-cream .h3 em {
+	color: var(--kolam);
+}
+
+:lang(ta) .display em,
+:lang(ta) .h2 em,
+:lang(ta) .h3 em {
+	/* Tamil has no true italic; use weight + colour for the accent instead. */
+	font-style: normal;
+	font-weight: 500;
+}
+
+.lede {
+	font-size: clamp(1.02rem, 1.25vw, 1.2rem);
+	line-height: 1.6;
+	color: var(--on-ink-60);
+	max-width: 34rem;
+	text-wrap: pretty;
+}
+
+.theme-cream .lede {
+	color: var(--muted-dark);
+}
+
+.label {
+	font-family: var(--font-body);
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+:lang(ta) .label {
+	letter-spacing: 0.02em;
+	text-transform: none;
+	font-size: 0.86rem;
+}
+
+.tamil {
+	font-family: var(--font-tamil-display);
+	letter-spacing: 0;
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------------
+   Reveal system (fail-safe: only hides once JS sets data-motion="ready")
+---------------------------------------------------------------------------- */
+html[data-motion='ready'] [data-reveal=''] {
+	opacity: 0;
+	transform: translate3d(0, 28px, 0);
+	transition:
+		opacity 0.9s var(--ease-out) var(--reveal-delay, 0s),
+		transform 1.1s var(--ease-out) var(--reveal-delay, 0s);
+}
+
+html[data-motion='ready'] [data-reveal=''].is-in {
+	opacity: 1;
+	transform: none;
+}
+
+html[data-motion='ready'] [data-reveal='stagger'] > * {
+	opacity: 0;
+	transform: translate3d(0, 26px, 0);
+	transition:
+		opacity 0.8s var(--ease-out),
+		transform 1s var(--ease-out);
+	transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 90ms);
+}
+
+html[data-motion='ready'] [data-reveal='stagger'].is-in > * {
+	opacity: 1;
+	transform: none;
+}
+
+/* Masked word rise for headings (see Heading.svelte). */
+.rise-word {
+	display: inline-block;
+	overflow: clip;
+	overflow-clip-margin: 0.12em;
+	vertical-align: top;
+	padding-bottom: 0.08em;
+	margin-bottom: -0.08em;
+}
+
+.rise-word > span {
+	display: inline-block;
+	will-change: transform;
+}
+
+html[data-motion='ready'] .rise:not(.is-in) .rise-word > span {
+	transform: translate3d(0, 108%, 0) rotate(2deg);
+}
+
+html[data-motion='ready'] .rise .rise-word > span {
+	transition: transform 1.15s var(--ease-out);
+	transition-delay: calc(var(--rise-delay, 0s) + var(--wi, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Film grain — unifies photography and flat colour, kills gradient banding. */
+.grain {
+	position: fixed;
+	inset: -50%;
+	z-index: 900;
+	pointer-events: none;
+	opacity: 0.055;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	mix-blend-mode: overlay;
+}
