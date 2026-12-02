@@ -110,6 +110,17 @@
 		transform-origin: center;
 		animation: star 0.7s 1.45s var(--ease-out) forwards;
 	}
+	@media (prefers-reduced-motion: reduce) {
+		.drawing .gold {
+			fill: var(--gold);
+			stroke: none;
+			animation: none;
+		}
+		.drawing .star {
+			opacity: 1;
+			animation: none;
+		}
+	}
 	@keyframes trace {
 		to {
 			stroke-dashoffset: 0;

@@ -13,6 +13,7 @@
 	import Eyebrow from './Eyebrow.svelte';
 	import Kolam from './Kolam.svelte';
 	import Picture from './Picture.svelte';
+	import Logo from './Logo.svelte';
 
 	type Crumb = { label: string; href?: string };
 	type Props = {
@@ -21,6 +22,8 @@
 		lede?: string;
 		crumbs?: Crumb[];
 		image?: Pic;
+		/** Show the Thavaram logo in the arch instead of a photo. */
+		logo?: boolean;
 		kolamSeed?: number;
 		kolamCols?: number;
 		/** Extra content under the lede (buttons, meta). */
@@ -28,11 +31,11 @@
 		id?: string;
 	};
 
-	let { eyebrow, title, lede, crumbs = [], image, kolamSeed = 5, kolamCols = 9, children, id = 'page-title' }: Props = $props();
+	let { eyebrow, title, lede, crumbs = [], image, logo = false, kolamSeed = 5, kolamCols = 9, children, id = 'page-title' }: Props = $props();
 	const i18n = getI18n();
 </script>
 
-<section class="page-hero theme-ink" class:go={intro.done} class:has-image={!!image} aria-labelledby={id}>
+<section class="page-hero theme-ink" class:go={intro.done} class:has-image={!!image || logo} aria-labelledby={id}>
 	<div class="kolam-bg" aria-hidden="true">
 		<Kolam cols={kolamCols} shape="diamond" seed={kolamSeed} draw="load" ready={intro.done} delay={0.15} duration={3.8} strokeWidth={1.4} dotRadius={1.6} />
 	</div>
@@ -57,7 +60,13 @@
 			{#if children}<div class="extra enter" style:--d="0.65s">{@render children()}</div>{/if}
 		</div>
 
-		{#if image}
+		{#if logo}
+			<figure class="arch logo-arch enter" style:--d="0.2s">
+				<div class="logo-media" {@attach parallax(0.08)}>
+					<Logo variant="stacked" class="arch-logo" drawing={intro.done} title={i18n.t.a11y.logo} />
+				</div>
+			</figure>
+		{:else if image}
 			<figure class="arch enter" style:--d="0.2s">
 				<div class="arch-media" {@attach parallax(0.16, { scale: 1.1 })}>
 					<Picture {image} eager sizes="(max-width: 900px) 90vw, 32vw" />
@@ -153,6 +162,24 @@
 	.arch-media {
 		position: absolute;
 		inset: -8% 0;
+	}
+	.logo-arch {
+		background:
+			radial-gradient(circle at 50% 42%, rgb(219 182 113 / 0.2), transparent 62%),
+			linear-gradient(180deg, var(--ink-raised), var(--ink-deep));
+	}
+	.logo-media {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		padding: 0 14%;
+		color: var(--ivory);
+	}
+	.logo-media :global(.arch-logo) {
+		width: 100%;
+		height: auto;
+		filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.45));
 	}
 
 	/* Entrance: visible by default, animated only once motion is ready. */

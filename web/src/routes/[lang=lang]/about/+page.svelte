@@ -21,7 +21,7 @@
 
 <Seo title={a.metaTitle} description={a.intro} />
 
-<PageHero eyebrow={a.eyebrow} title={a.title} lede={a.intro} image={studioImages.kolamDetail} crumbs={[{ label: i18n.t.nav.studio }]} kolamSeed={13} />
+<PageHero eyebrow={a.eyebrow} title={a.title} lede={a.intro} logo crumbs={[{ label: i18n.t.nav.studio }]} kolamSeed={13} />
 
 <!-- The name -->
 <section class="name theme-cream pulli sheet section" aria-labelledby="name-title" bind:this={nameSection}>
