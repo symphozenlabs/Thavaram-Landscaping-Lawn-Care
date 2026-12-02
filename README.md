@@ -41,11 +41,24 @@ renders the bundled bilingual content in `src/lib/content/seed.ts` and the photo
 Content is cached in memory for 60 s, so edits in the Studio appear within a minute.
 If Sanity is unreachable, the site quietly falls back to the seed content.
 
-### Deploying
+### Deploying to Vercel
 
-`adapter-auto` is installed. On Vercel / Netlify / Cloudflare it is detected
-automatically; for a plain Node server swap in `@sveltejs/adapter-node`.
-The contact form needs server rendering, so don't use a static adapter.
+The site uses `@sveltejs/adapter-vercel` (Node 24, Mumbai region `bom1`, configured in
+`web/vite.config.ts`).
+
+1. In Vercel, choose **Add New → Project** and import this GitHub repository.
+2. Set **Root Directory** to `web`. This matters: the repository also contains `studio/`.
+   The framework preset (SvelteKit), build command and output are detected automatically.
+3. Under **Environment Variables**, add the variables from the table above
+   (`PUBLIC_SANITY_PROJECT_ID`, `PUBLIC_SANITY_DATASET`, `SANITY_API_TOKEN`,
+   `PUBLIC_SITE_URL`). They are read at runtime, so changing one needs a redeploy,
+   not a code change.
+4. Click **Deploy**. Every push to `main` then redeploys automatically.
+5. Add the domain `thaavaram.co.in` under **Settings → Domains** and update the DNS
+   records at your registrar as Vercel instructs.
+
+Until the domain points to Vercel, canonical URLs and the sitemap still use
+`PUBLIC_SITE_URL` (`https://thaavaram.co.in`). That is intended for production.
 
 ### How the languages work
 
