@@ -86,7 +86,7 @@
 			</header>
 			<ul class="cards" {@attach reveal({ stagger: true })}>
 				{#each data.related as project, i (project.slug)}
-					<li><ProjectCard {project} index={i} shape={i === 1 ? 'arch' : 'tall'} sizes="(max-width: 900px) 90vw, 30vw" /></li>
+					<li><ProjectCard {project} index={i} shape="tall" sizes="(max-width: 900px) 90vw, 30vw" /></li>
 				{/each}
 			</ul>
 		</div>
@@ -169,7 +169,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(20px, 2.6vw, 40px);
-		align-items: end;
+		align-items: start;
 	}
 	.others-grid {
 		display: grid;

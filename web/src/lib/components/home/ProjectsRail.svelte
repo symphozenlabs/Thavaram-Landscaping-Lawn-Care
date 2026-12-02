@@ -14,7 +14,6 @@
 
 	let { projects }: { projects: Project[] } = $props();
 	const i18n = getI18n();
-	const shapes = ['arch', 'tall', 'wide', 'tall', 'arch', 'wide'] as const;
 
 	let progress = $state(0);
 
@@ -59,8 +58,8 @@
 		<div class="viewport">
 			<ul class="track">
 				{#each projects as project, i (project.slug)}
-					<li class="item {shapes[i % shapes.length]}">
-						<ProjectCard {project} index={i} shape={shapes[i % shapes.length]} sizes="(max-width: 1023px) 78vw, 30vw" />
+					<li class="item">
+						<ProjectCard {project} index={i} shape="tall" sizes="(max-width: 1023px) 78vw, 24vw" />
 					</li>
 				{/each}
 				<li class="item end">
@@ -113,7 +112,8 @@
 	}
 	.track {
 		display: flex;
-		align-items: flex-end;
+		/* Photos line up along the top; longer titles only grow downwards. */
+		align-items: flex-start;
 		gap: clamp(20px, 2.6vw, 40px);
 		padding-inline: var(--gutter);
 		width: max-content;
@@ -126,18 +126,14 @@
 		flex: none;
 		width: calc(var(--card-h) * 0.8);
 	}
-	.item.wide {
-		width: calc(var(--card-h) * 1.33);
-	}
-	.item.arch {
-		width: calc(var(--card-h) * 0.72);
-	}
 	.track :global(.media) {
 		height: var(--card-h);
 		aspect-ratio: auto;
 	}
 	.end {
-		align-self: center;
+		display: grid;
+		place-items: center;
+		height: var(--card-h);
 		width: 260px;
 	}
 	.all {
@@ -201,9 +197,8 @@
 			scroll-margin-left: var(--gutter);
 			width: 76vw;
 		}
-		.item.wide,
-		.item.arch {
-			width: 76vw;
+		.end {
+			height: calc(76vw * 1.25);
 		}
 		.track :global(.media) {
 			height: auto;

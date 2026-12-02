@@ -23,7 +23,6 @@
 	let filter = $state<Filter>(order.includes(initial as ProjectCategory) ? (initial as ProjectCategory) : 'all');
 
 	const visible = $derived(projects.filter((p) => filter === 'all' || p.category === filter));
-	const shapeOf = (i: number) => (['tall', 'arch', 'wide', 'tall', 'wide', 'arch'] as const)[i % 6];
 
 	let grid: HTMLUListElement;
 
@@ -84,8 +83,8 @@
 		<ul class="grid" bind:this={grid}>
 			{#each projects as project (project.slug)}
 				{@const vi = visible.indexOf(project)}
-				<li class="item" class:offset={vi % 2 === 1} hidden={vi === -1} data-flip-id={project.slug}>
-					<ProjectCard {project} index={projects.indexOf(project)} shape={shapeOf(Math.max(vi, 0))} sizes="(max-width: 760px) 92vw, 46vw" />
+				<li class="item" hidden={vi === -1} data-flip-id={project.slug}>
+					<ProjectCard {project} index={projects.indexOf(project)} shape="tall" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 30vw" />
 					<p class="summary">{i18n.l(project.summary)}</p>
 				</li>
 			{/each}
@@ -162,19 +161,15 @@
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: clamp(48px, 6vw, 96px) clamp(24px, 5vw, 96px);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(48px, 5vw, 80px) clamp(20px, 2.6vw, 40px);
 		align-items: start;
 	}
 	.item[hidden] {
 		display: none;
 	}
-	.item.offset {
-		margin-top: clamp(0px, 14vw, 220px);
-		margin-bottom: calc(clamp(0px, 14vw, 220px) * -1);
-	}
 	.item :global(.card .title) {
-		font-size: clamp(1.4rem, 2.2vw, 2rem);
+		font-size: clamp(1.3rem, 1.7vw, 1.7rem);
 	}
 	.summary {
 		margin-top: 12px;
@@ -189,6 +184,11 @@
 		text-align: center;
 		padding-block: 64px;
 	}
+	@media (max-width: 1100px) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 	@media (max-width: 760px) {
 		.bar {
 			border-radius: 24px;
@@ -196,9 +196,6 @@
 		}
 		.grid {
 			grid-template-columns: 1fr;
-		}
-		.item.offset {
-			margin: 0;
 		}
 		.summary {
 			padding-left: 0;
