@@ -37,6 +37,7 @@ renders the bundled bilingual content in `src/lib/content/seed.ts` and the photo
 | `PUBLIC_SANITY_DATASET` | Sanity dataset | `production` |
 | `SANITY_API_TOKEN` | Saving contact-form enquiries (server only, **Editor** token) | unset → enquiries are logged only |
 | `PUBLIC_SITE_URL` | Canonical / hreflang / sitemap URLs | `https://thaavaram.co.in` |
+| `SANITY_STUDIO_URL` | Where `/studio` sends editors | `https://thavaram.sanity.studio` |
 
 Content is cached in memory for 60 s, so edits in the Studio appear within a minute.
 If Sanity is unreachable, the site quietly falls back to the seed content.
@@ -98,6 +99,11 @@ npm run dev              # http://localhost:3333
 npm run import-seed      # one-time: imports all current site content + photos
 npm run deploy           # hosts the Studio at https://thavaram.sanity.studio
 ```
+
+The Studio is live at **https://thavaram.sanity.studio**, and the website's `/studio`
+path (e.g. `https://thaavaram.co.in/studio`) redirects there. Editors sign in with their
+Sanity account. Invite them from sanity.io/manage → Members. After schema changes, run
+`npm run deploy` again.
 
 Then:
 
