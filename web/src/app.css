@@ -1,8 +1,9 @@
-@import '@fontsource-variable/cormorant-garamond/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-@import '@fontsource-variable/manrope/wght.css';
-@import '@fontsource-variable/noto-serif-tamil/wght.css';
-@import '@fontsource-variable/anek-tamil/wght.css';
+@import '@fontsource-variable/urbanist/wght.css';
+@import '@fontsource-variable/urbanist/wght-italic.css';
+@import '@fontsource/mukta-malar/300.css';
+@import '@fontsource/mukta-malar/400.css';
+@import '@fontsource/mukta-malar/500.css';
+@import '@fontsource/mukta-malar/600.css';
 @import 'lenis/dist/lenis.css';
 
 /* ----------------------------------------------------------------------------
@@ -31,16 +32,18 @@
 	--line-ink: rgb(244 239 225 / 0.14);
 	--line-cream: rgb(31 28 22 / 0.14);
 
-	--font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
-	--font-body: 'Manrope Variable', Manrope, ui-sans-serif, system-ui, sans-serif;
-	--font-tamil-display: 'Noto Serif Tamil Variable', 'Noto Serif Tamil', serif;
-	--font-tamil-body: 'Anek Tamil Variable', 'Anek Tamil', 'Noto Sans Tamil', sans-serif;
+	/* Urbanist (Latin) + Mukta Malar (Tamil): one clean, light sans family feel. */
+	--font-latin: 'Urbanist Variable', Urbanist, ui-sans-serif, system-ui, sans-serif;
+	--font-display: var(--font-latin);
+	--font-body: var(--font-latin);
+	--font-tamil-display: 'Mukta Malar', 'Noto Sans Tamil', sans-serif;
+	--font-tamil-body: 'Mukta Malar', 'Noto Sans Tamil', sans-serif;
 
-	/* Tamil glyphs are larger and taller — scale display type down and open up line-height. */
-	--display-scale: 1;
-	--display-leading: 0.92;
-	--heading-leading: 1.02;
-	--display-tracking: -0.025em;
+	/* Urbanist is wide: display sizes are scaled down from the base clamp(). */
+	--display-scale: 0.8;
+	--display-leading: 1;
+	--heading-leading: 1.06;
+	--display-tracking: -0.035em;
 
 	--gutter: clamp(20px, 4.2vw, 64px);
 	--max: 1440px;
@@ -58,9 +61,9 @@
 :root:lang(ta) {
 	--font-display: var(--font-tamil-display);
 	--font-body: var(--font-tamil-body);
-	--display-scale: 0.62;
-	--display-leading: 1.28;
-	--heading-leading: 1.35;
+	--display-scale: 0.6;
+	--display-leading: 1.3;
+	--heading-leading: 1.38;
 	--display-tracking: -0.01em;
 }
 
@@ -273,8 +276,8 @@ ol {
 	font-family: var(--font-display);
 	font-weight: 400;
 	font-size: calc(clamp(1.6rem, 2.6vw, 2.5rem) * (0.25 + var(--display-scale) * 0.75));
-	line-height: 1.1;
-	letter-spacing: -0.015em;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
 }
 
 :lang(ta) .h3 {

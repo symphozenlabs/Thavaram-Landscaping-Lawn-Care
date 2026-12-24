@@ -237,7 +237,7 @@
 		padding: 24px 16px 0 0;
 	}
 	.value {
-		font-family: 'Cormorant Garamond Variable', serif;
+		font-family: var(--font-display);
 		font-variant-numeric: lining-nums tabular-nums;
 		font-weight: 300;
 		font-size: clamp(2.6rem, 4.4vw, 4.2rem);

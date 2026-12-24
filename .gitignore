@@ -25,3 +25,6 @@ desktop.ini
 
 # Office photos (kept locally, not in the repo)
 office/
+
+# Local design samples
+font-samples/

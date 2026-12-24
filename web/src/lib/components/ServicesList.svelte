@@ -127,7 +127,7 @@
 		font-family: var(--font-tamil-body);
 	}
 	.alt:lang(en) {
-		font-family: 'Manrope Variable', sans-serif;
+		font-family: var(--font-latin);
 	}
 	.thumb {
 		display: none;

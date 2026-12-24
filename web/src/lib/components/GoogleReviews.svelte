@@ -117,7 +117,7 @@
 		gap: clamp(18px, 2.4vw, 32px);
 	}
 	.big {
-		font-family: 'Cormorant Garamond Variable', serif;
+		font-family: var(--font-display);
 		font-variant-numeric: lining-nums;
 		font-weight: 300;
 		font-size: clamp(4rem, 7vw, 6rem);

@@ -58,7 +58,7 @@
 		max-width: 52rem;
 	}
 	.code {
-		font-family: 'Cormorant Garamond Variable', serif;
+		font-family: var(--font-display);
 		font-variant-numeric: lining-nums;
 		font-weight: 300;
 		font-size: clamp(5rem, 14vw, 11rem);

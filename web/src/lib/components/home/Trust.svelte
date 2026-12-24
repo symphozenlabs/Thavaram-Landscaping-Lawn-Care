@@ -122,7 +122,7 @@
 	}
 	.value {
 		font-variant-numeric: lining-nums tabular-nums;
-		font-family: 'Cormorant Garamond Variable', serif;
+		font-family: var(--font-display);
 		font-weight: 300;
 		font-size: clamp(3.2rem, 6vw, 5.4rem);
 		line-height: 0.9;
@@ -219,7 +219,7 @@
 	}
 	.big {
 		font-variant-numeric: lining-nums;
-		font-family: 'Cormorant Garamond Variable', serif;
+		font-family: var(--font-display);
 		font-size: clamp(4rem, 7vw, 6rem);
 		font-weight: 300;
 		line-height: 0.85;
