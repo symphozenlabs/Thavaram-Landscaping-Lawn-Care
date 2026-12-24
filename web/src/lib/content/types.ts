@@ -1,3 +1,5 @@
+import type { TextOverrides } from '#lib/i18n/index.ts';
+import type { PageImage } from './text-pages.ts';
 import type { Localized } from '#lib/i18n/index.ts';
 
 export type Picture = {
@@ -72,6 +74,10 @@ export type SiteContent = {
 	clients: Client[];
 	/** Featured before/after pair for the home page. */
 	transformation?: { before: Picture; after: Picture; title?: Localized };
+	/** Page photos editable in Sanity (hero arch, studio photos). */
+	images: Record<PageImage, Picture>;
+	/** Website text from the Sanity page documents (see text-pages.ts). */
+	text?: TextOverrides | null;
 };
 
 /** Live Google reviews (Places API), see src/lib/server/reviews.ts. */

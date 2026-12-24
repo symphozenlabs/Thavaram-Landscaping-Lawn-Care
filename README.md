@@ -44,6 +44,22 @@ renders the bundled bilingual content in `src/lib/content/seed.ts` and the photo
 Content is cached in memory for 60 s, so edits in the Studio appear within a minute.
 If Sanity is unreachable, the site quietly falls back to the seed content.
 
+### Website text & photos in Sanity
+
+Every heading, paragraph, button label and list on the site (in English and Tamil) is
+editable in the Studio under **Website text & photos**, one document per page (Home,
+Studio, Services, Projects, Contact, and Menu/footer/SEO), along with the home hero photo
+and the studio photos.
+
+- The forms are generated from `web/src/lib/i18n/en.ts`; which section lives in which
+  document is set in `web/src/lib/content/text-pages.ts`. A new string added to the
+  dictionaries appears in the Studio after the Studio is redeployed (`npm run deploy`).
+- Wrap words in `*asterisks*` for the gold italic accent in headings.
+- An empty field falls back to the built-in text for that language, so leaving a Tamil
+  box empty shows the built-in Tamil, never English.
+- Changes appear on the site within about a minute (content cache).
+- Screen-reader-only labels (`a11y`) and the language switch labels stay in code.
+
 ### Google reviews
 
 With `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` set, the home page shows the live Google
@@ -114,6 +130,7 @@ npm install
 npm run dev              # http://localhost:3333
 npm run import-seed      # one-time: imports all current site content + photos
 npm run import-seed -- --only=slug-a,slug-b   # add new seed projects only, keeps Studio edits
+npm run import-seed -- --text                  # create the Website text & photos documents (never overwrites)
 npm run deploy           # hosts the Studio at https://thavaram.sanity.studio
 ```
 

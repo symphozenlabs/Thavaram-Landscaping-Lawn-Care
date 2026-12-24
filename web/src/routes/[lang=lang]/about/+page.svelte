@@ -2,7 +2,6 @@
 	import type { PageProps } from './$types';
 	import { getI18n } from '#lib/i18n/index.ts';
 	import { reveal, parallax, wordFill, countUp } from '#lib/motion/attachments.ts';
-	import { studioImages } from '#lib/content/seed.ts';
 	import Seo from '#lib/components/Seo.svelte';
 	import PageHero from '#lib/components/PageHero.svelte';
 	import Picture from '#lib/components/Picture.svelte';
@@ -79,13 +78,13 @@
 	</div>
 	<div class="shell collage">
 		<figure class="c-wall" {@attach reveal()}>
-			<div class="c-media" {@attach parallax(0.1, { scale: 1.08 })}><Picture image={studioImages.kolamWall} sizes="(max-width: 900px) 92vw, 56vw" /></div>
+			<div class="c-media" {@attach parallax(0.1, { scale: 1.08 })}><Picture image={data.content.images.studioWall} sizes="(max-width: 900px) 92vw, 56vw" /></div>
 		</figure>
 		<figure class="c-ta" {@attach reveal({ delay: 0.1 })}>
-			<div class="c-media" {@attach parallax(0.2, { scale: 1.12 })}><Picture image={studioImages.signTa} sizes="(max-width: 900px) 45vw, 20vw" /></div>
+			<div class="c-media" {@attach parallax(0.2, { scale: 1.12 })}><Picture image={data.content.images.studioDoorTa} sizes="(max-width: 900px) 45vw, 20vw" /></div>
 		</figure>
 		<figure class="c-en" {@attach reveal({ delay: 0.2 })}>
-			<div class="c-media" {@attach parallax(0.16, { scale: 1.12 })}><Picture image={studioImages.signEn} sizes="(max-width: 900px) 45vw, 20vw" /></div>
+			<div class="c-media" {@attach parallax(0.16, { scale: 1.12 })}><Picture image={data.content.images.studioDoorEn} sizes="(max-width: 900px) 45vw, 20vw" /></div>
 		</figure>
 	</div>
 </section>

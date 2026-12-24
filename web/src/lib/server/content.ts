@@ -10,7 +10,8 @@ import { PUBLIC_SANITY_DATASET, PUBLIC_SANITY_PROJECT_ID } from '$app/env/public
 import { dev } from '$app/env';
 import { seedContent } from '#lib/content/seed.ts';
 import type { Client, Picture, Project, Service, SiteContent, SiteSettings, Testimonial } from '#lib/content/types.ts';
-import type { Localized } from '#lib/i18n/index.ts';
+import type { Localized, TextOverrides } from '#lib/i18n/index.ts';
+import { TEXT_PAGES, type PageImage } from '#lib/content/text-pages.ts';
 
 export const API_VERSION = '2025-02-19';
 
@@ -64,8 +65,16 @@ const QUERY = `{
     "after": after${IMAGE}
   },
   "testimonials": *[_type == "testimonial"] | order(order asc){ quote, name, role },
-  "clients": *[_type == "client"] | order(order asc){ name, note }
+  "clients": *[_type == "client"] | order(order asc){ name, note },
+  "pages": *[_type in $pageTypes && _id in $pageTypes]{
+    ...,
+    "heroImage": heroImage${IMAGE},
+    "studioWall": studioWall${IMAGE},
+    "studioDoorTa": studioDoorTa${IMAGE},
+    "studioDoorEn": studioDoorEn${IMAGE}
+  }
 }`;
+const PAGE_TYPES = TEXT_PAGES.map((p) => p.id);
 
 type SanityImage = {
 	ref?: string;
@@ -89,6 +98,7 @@ type RawContent = {
 	projects: RawProject[];
 	testimonials: Testimonial[];
 	clients: Client[];
+	pages: (Record<string, unknown> & Partial<Record<PageImage, SanityImage>>)[] | null;
 };
 
 // ---------------------------------------------------------------------------
@@ -146,6 +156,19 @@ function mapContent(raw: RawContent): SiteContent {
 		})
 		.filter((p): p is NonNullable<typeof p> => p !== null);
 
+	// Website text: merge the section objects of every page document.
+	const text: TextOverrides = {};
+	const images = { ...seed.images };
+	for (const page of raw.pages ?? []) {
+		const def = TEXT_PAGES.find((p) => p.id === page._type);
+		if (!def) continue;
+		for (const section of def.sections) if (page[section]) text[section] = page[section];
+		for (const { name } of def.images) {
+			const pic = toPicture(page[name] ?? null, seed.images[name].alt);
+			if (pic) images[name] = pic;
+		}
+	}
+
 	const finalProjects = projects.length ? projects : seed.projects;
 	const pair = finalProjects.find((p) => p.before && p.after);
 
@@ -155,7 +178,9 @@ function mapContent(raw: RawContent): SiteContent {
 		projects: finalProjects,
 		testimonials: raw.testimonials?.length ? raw.testimonials : seed.testimonials,
 		clients: raw.clients?.length ? raw.clients : seed.clients,
-		transformation: pair ? { before: pair.before!, after: pair.after!, title: pair.title } : seed.transformation
+		transformation: pair ? { before: pair.before!, after: pair.after!, title: pair.title } : seed.transformation,
+		images,
+		text: Object.keys(text).length ? text : null
 	};
 }
 
@@ -175,7 +200,7 @@ export async function getContent(): Promise<SiteContent> {
 	if (!sanity) return seedContent;
 	if (cache && Date.now() - cache.at < TTL) return cache.data;
 	try {
-		const raw = await sanity.fetch<RawContent>(QUERY);
+		const raw = await sanity.fetch<RawContent>(QUERY, { pageTypes: PAGE_TYPES });
 		const data = mapContent(raw);
 		cache = { at: Date.now(), data };
 		return data;

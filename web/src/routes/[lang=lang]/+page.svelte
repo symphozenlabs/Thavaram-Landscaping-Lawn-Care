@@ -49,7 +49,7 @@
 
 <Seo {jsonLd} />
 
-<Hero settings={content.settings} />
+<Hero settings={content.settings} image={content.images.heroImage} />
 <Manifesto />
 
 <section class="services theme-cream pulli section sheet" aria-labelledby="services-title">

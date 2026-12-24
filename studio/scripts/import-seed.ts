@@ -13,11 +13,21 @@
  *
  * creates/replaces only those project documents and sets just the `order`
  * field of the other projects to match the seed (Studio edits are kept).
+ *
+ * To create the "Website text & photos" documents from the built-in text:
+ *
+ *   npm run import-seed -- --text
+ *
+ * Only creates documents that do not exist yet, so Studio edits are never
+ * overwritten.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { getCliClient } from 'sanity/cli';
 import { seedContent } from '../../web/src/lib/content/seed';
+import { en } from '../../web/src/lib/i18n/en';
+import { ta } from '../../web/src/lib/i18n/ta';
+import { TEXT_PAGES, textFieldType } from '../../web/src/lib/content/text-pages';
 import type { Picture } from '../../web/src/lib/content/types';
 
 const client = getCliClient({ apiVersion: '2025-02-19' });
@@ -25,6 +35,38 @@ const STATIC = resolve(process.cwd(), '../web/static');
 const uploaded = new Map<string, string>();
 const onlyArg = process.argv.find((a) => a.startsWith('--only='));
 const only = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').filter(Boolean)) : null;
+const textOnly = process.argv.includes('--text');
+
+/** Built-in English + Tamil text in the shape of the Studio fields. */
+function textValue(e: unknown, t: unknown, key = 'item'): unknown {
+	if (typeof e === 'string') return { _type: textFieldType(e), en: e, ta: typeof t === 'string' ? t : undefined };
+	if (Array.isArray(e)) {
+		if (typeof e[0] === 'string') return { _type: 'localeStringArray', en: e, ta: Array.isArray(t) ? t : undefined };
+		return e.map((item, i) => ({
+			_key: `${key}${i + 1}`,
+			_type: `${key}Item`,
+			...(textValue(item, Array.isArray(t) ? t[i] : undefined) as object)
+		}));
+	}
+	if (e && typeof e === 'object') {
+		const tObj = (t ?? {}) as Record<string, unknown>;
+		return Object.fromEntries(Object.entries(e).map(([k, v]) => [k, textValue(v, tObj[k], k)]));
+	}
+	return undefined;
+}
+
+async function importText() {
+	const tx = client.transaction();
+	for (const page of TEXT_PAGES) {
+		console.log('text', page.id);
+		const doc: Record<string, unknown> = { _id: page.id, _type: page.id };
+		for (const section of page.sections) doc[section] = textValue(en[section], ta[section], section);
+		for (const img of page.images) doc[img.name] = await image(seedContent.images[img.name]);
+		tx.createIfNotExists(doc as { _id: string; _type: string });
+	}
+	const res = await tx.commit();
+	console.log(`Done: ${res.results.length} text documents checked (existing ones were left as they are).`);
+}
 
 async function image(pic: Picture | undefined) {
 	if (!pic) return undefined;
@@ -120,7 +162,7 @@ async function run() {
 	console.log(`Done: ${res.results.length} documents written.`);
 }
 
-run().catch((err) => {
+(textOnly ? importText() : run()).catch((err) => {
 	console.error(err);
 	process.exit(1);
 });

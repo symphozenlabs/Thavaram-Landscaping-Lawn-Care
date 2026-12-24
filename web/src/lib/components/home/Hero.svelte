@@ -3,8 +3,7 @@
 	import { intro } from '#lib/motion/intro.svelte.ts';
 	import { parallax } from '#lib/motion/attachments.ts';
 	import { scrollToTarget } from '#lib/motion/index.ts';
-	import { heroImage } from '#lib/content/seed.ts';
-	import type { SiteSettings } from '#lib/content/types.ts';
+	import type { Picture as Pic, SiteSettings } from '#lib/content/types.ts';
 	import Heading from '../Heading.svelte';
 	import Eyebrow from '../Eyebrow.svelte';
 	import Button from '../Button.svelte';
@@ -13,7 +12,7 @@
 	import Logo from '../Logo.svelte';
 	import Icon from '../Icon.svelte';
 
-	let { settings }: { settings: SiteSettings } = $props();
+	let { settings, image }: { settings: SiteSettings; image: Pic } = $props();
 	const i18n = getI18n();
 
 	const sealText = $derived(
@@ -53,7 +52,7 @@
 			</div>
 			<figure class="arch enter" style:--d="0.25s">
 				<div class="arch-media" {@attach parallax(0.18, { scale: 1.12 })}>
-					<Picture image={heroImage} eager sizes="(max-width: 900px) 92vw, 34vw" />
+					<Picture {image} eager sizes="(max-width: 900px) 92vw, 34vw" />
 				</div>
 				<figcaption class="caption">{i18n.t.hero.frameCaption}</figcaption>
 			</figure>

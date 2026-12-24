@@ -646,5 +646,12 @@ export const seedContent: SiteContent = {
 		before: transformationProject.before!,
 		after: transformationProject.after!,
 		title: transformationProject.title
-	}
+	},
+	images: {
+		heroImage,
+		studioWall: studioImages.kolamWall,
+		studioDoorTa: studioImages.signTa,
+		studioDoorEn: studioImages.signEn
+	},
+	text: null
 };

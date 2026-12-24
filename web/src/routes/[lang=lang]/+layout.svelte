@@ -10,7 +10,10 @@
 	import WhatsAppFab from '#lib/components/WhatsAppFab.svelte';
 
 	let { data, children }: LayoutProps = $props();
-	const i18n = setI18n(() => data.lang);
+	const i18n = setI18n(
+		() => data.lang,
+		() => data.content.text
+	);
 
 	// Keep <html lang> correct during client-side language switches.
 	$effect(() => {

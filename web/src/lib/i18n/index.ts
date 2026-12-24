@@ -95,6 +95,60 @@ export function negotiateLocale(header: string | null): Locale {
 }
 
 // ---------------------------------------------------------------------------
+// Website text from Sanity. Editors can change any dictionary string in the
+// Studio; empty fields fall back to the built-in text for that language (so a
+// missing Tamil translation shows the built-in Tamil, not English).
+// ---------------------------------------------------------------------------
+
+/** Raw section objects from the Sanity text documents, keyed by section. */
+export type TextOverrides = Record<string, unknown>;
+
+type LocaleLeaf = { en?: unknown; ta?: unknown } | null | undefined;
+
+function pickString(leaf: LocaleLeaf, lang: Locale, fallback: string | undefined): string {
+	const own = leaf?.[lang];
+	if (typeof own === 'string' && own.trim()) return own;
+	if (fallback !== undefined) return fallback;
+	return typeof leaf?.en === 'string' ? leaf.en : '';
+}
+
+function mergeText(def: unknown, ovr: unknown, lang: Locale): unknown {
+	if (typeof def === 'string') return pickString(ovr as LocaleLeaf, lang, def);
+	if (Array.isArray(def)) {
+		if (def.length && typeof def[0] === 'string') {
+			const own = (ovr as { [k: string]: unknown } | null)?.[lang];
+			const list = Array.isArray(own) ? own.filter((x): x is string => typeof x === 'string' && !!x.trim()) : [];
+			return list.length ? list : def;
+		}
+		if (!Array.isArray(ovr) || !ovr.length) return def;
+		const template = def[0] as Record<string, unknown>;
+		return ovr.map((item, i) => {
+			const base = (def[i] as Record<string, unknown> | undefined) ?? null;
+			const row = item as Record<string, LocaleLeaf>;
+			return Object.fromEntries(
+				Object.keys(template).map((k) => [k, pickString(row?.[k], lang, base ? (base[k] as string) : undefined)])
+			);
+		});
+	}
+	if (def && typeof def === 'object') {
+		const o = (ovr ?? {}) as Record<string, unknown>;
+		return Object.fromEntries(Object.entries(def).map(([k, v]) => [k, mergeText(v, o[k], lang)]));
+	}
+	return def;
+}
+
+const textCache = new WeakMap<TextOverrides, Partial<Record<Locale, Dict>>>();
+
+/** The dictionary for `lang` with the Sanity text applied. */
+export function applyText(lang: Locale, text: TextOverrides | null | undefined): Dict {
+	const dict = dictionaries[lang];
+	if (!text) return dict;
+	let byLang = textCache.get(text);
+	if (!byLang) textCache.set(text, (byLang = {}));
+	return (byLang[lang] ??= mergeText(dict, text, lang) as Dict);
+}
+
+// ---------------------------------------------------------------------------
 // Component context: the [lang] layout provides reactive getters so every
 // component can read `i18n.t.nav.home` and `i18n.lang` without prop drilling,
 // and switching language on client-side navigation updates everything.
@@ -113,13 +167,13 @@ export type I18n = {
 
 const KEY = Symbol('i18n');
 
-export function setI18n(getLang: () => Locale): I18n {
+export function setI18n(getLang: () => Locale, getText?: () => TextOverrides | null | undefined): I18n {
 	const api: I18n = {
 		get lang() {
 			return getLang();
 		},
 		get t() {
-			return dictionaries[getLang()];
+			return applyText(getLang(), getText?.());
 		},
 		href: (path) => localizePath(path, getLang()),
 		l: (value) => l(value, getLang()),
