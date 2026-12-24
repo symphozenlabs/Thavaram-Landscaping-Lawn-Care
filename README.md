@@ -113,6 +113,7 @@ cp .env.example .env     # add SANITY_STUDIO_PROJECT_ID (create one at sanity.io
 npm install
 npm run dev              # http://localhost:3333
 npm run import-seed      # one-time: imports all current site content + photos
+npm run import-seed -- --only=slug-a,slug-b   # add new seed projects only, keeps Studio edits
 npm run deploy           # hosts the Studio at https://thavaram.sanity.studio
 ```
 

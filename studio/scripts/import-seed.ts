@@ -6,6 +6,13 @@
  *
  * Safe to re-run: documents use fixed ids (createOrReplace) and each image is
  * uploaded once per run. Edit content in the Studio afterwards.
+ *
+ * To add new projects without touching anything else:
+ *
+ *   npm run import-seed -- --only=slug-a,slug-b
+ *
+ * creates/replaces only those project documents and sets just the `order`
+ * field of the other projects to match the seed (Studio edits are kept).
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
@@ -16,6 +23,8 @@ import type { Picture } from '../../web/src/lib/content/types';
 const client = getCliClient({ apiVersion: '2025-02-19' });
 const STATIC = resolve(process.cwd(), '../web/static');
 const uploaded = new Map<string, string>();
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const only = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').filter(Boolean)) : null;
 
 async function image(pic: Picture | undefined) {
 	if (!pic) return undefined;
@@ -44,9 +53,19 @@ async function run() {
 	const { settings, services, projects, clients } = seedContent;
 	const tx = client.transaction();
 
-	tx.createOrReplace({ _id: 'siteSettings', _type: 'siteSettings', ...settings, address: ls(settings.address) });
+	if (only) {
+		const unknown = [...only].filter((slug) => !projects.some((p) => p.slug === slug));
+		if (unknown.length) throw new Error(`Not in seed: ${unknown.join(', ')}`);
+		const existing: string[] = await client.fetch('*[_type == "project"]._id');
+		for (const p of projects) {
+			const id = `project-${p.slug}`;
+			if (!only.has(p.slug) && existing.includes(id)) tx.patch(id, (patch) => patch.set({ order: p.order }));
+		}
+	}
 
-	for (const s of services) {
+	if (!only) tx.createOrReplace({ _id: 'siteSettings', _type: 'siteSettings', ...settings, address: ls(settings.address) });
+
+	for (const s of only ? [] : services) {
 		console.log('service', s.slug);
 		tx.createOrReplace({
 			_id: `service-${s.slug}`,
@@ -62,7 +81,7 @@ async function run() {
 		});
 	}
 
-	for (const p of projects) {
+	for (const p of only ? projects.filter((x) => only.has(x.slug)) : projects) {
 		console.log('project', p.slug);
 		const gallery = [];
 		for (const g of p.gallery) {
@@ -87,7 +106,7 @@ async function run() {
 		});
 	}
 
-	clients.forEach((c, i) => {
+	(only ? [] : clients).forEach((c, i) => {
 		tx.createOrReplace({
 			_id: `client-${i + 1}`,
 			_type: 'client',

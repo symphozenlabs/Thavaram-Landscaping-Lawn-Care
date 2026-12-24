@@ -31,7 +31,35 @@ const SIZES: Record<string, [number, number, number]> = {
 	'villa-lawn-3': [800, 600, 1600],
 	'water-garden-1': [800, 1067, 960],
 	'water-garden-2': [800, 1067, 960],
-	'water-garden-3': [800, 1067, 960]
+	'water-garden-3': [800, 1067, 960],
+	'ramavilas-1': [800, 589, 1178],
+	'ramavilas-2': [800, 586, 1178],
+	'ramavilas-3': [800, 545, 1178],
+	'ramavilas-4': [800, 566, 1177],
+	'ramavilas-5': [800, 975, 1178],
+	'ramavilas-6': [800, 981, 1178],
+	'palaniappan-1': [800, 533, 1600],
+	'palaniappan-2': [800, 533, 1600],
+	'palaniappan-3': [800, 1200, 1600],
+	'palaniappan-4': [800, 1422, 1600],
+	'palaniappan-5': [800, 533, 1600],
+	'palaniappan-6': [800, 1067, 1600],
+	'palaniappan-7': [800, 450, 1600],
+	'yercaud-1': [800, 600, 1600],
+	'yercaud-2': [800, 600, 1600],
+	'yercaud-3': [800, 600, 1600],
+	'yercaud-4': [800, 600, 1600],
+	'pavers-1': [800, 600, 1600],
+	'pavers-2': [800, 600, 1280],
+	'pavers-3': [800, 1067, 960],
+	'pavers-4': [722, 1280, 722],
+	'pavers-5': [800, 1067, 960],
+	'pavers-6': [800, 600, 1280],
+	'pavers-7': [800, 1067, 960],
+	'pavers-8': [800, 600, 1600],
+	'pavers-9': [800, 598, 1179],
+	'pavers-10': [800, 1067, 960],
+	'pavers-11': [800, 600, 1280]
 };
 
 export function seedPicture(name: string, alt: Localized, position?: string): Picture {
@@ -241,8 +269,120 @@ export const services: Service[] = [
 
 export const projects: Project[] = [
 	{
-		slug: 'villa-garden-transformation',
+		slug: 'ramavilas-residence',
 		order: 1,
+		featured: true,
+		category: 'residential',
+		title: { en: 'Ramavilas Residence', ta: 'ராமவிலாஸ் இல்லம்' },
+		location: { en: 'Tamil Nadu', ta: 'தமிழ்நாடு' },
+		summary: {
+			en: 'Landscape for a contemporary villa: large-format stone paving with dark inlay lines, a sweeping lawn around a frangipani tree, a slim water channel along the stone-clad wall and long lit planters on the compound wall.',
+			ta: 'நவீன வில்லாவுக்கான நிலவடிவமைப்பு: கருப்புக் கோடுகள் பதித்த பெரிய கல் தளம், நாகசம்பக மரத்தைச் சுற்றிய விரிந்த புல்வெளி, கல் பதித்த சுவரோரம் மெல்லிய நீர்க் கால்வாய், சுற்றுச்சுவரில் ஒளியூட்டப்பட்ட நீண்ட செடித் தொட்டிகள்.'
+		},
+		scope: {
+			en: ['Large-format stone paving', 'Lawn & specimen tree', 'Water channel', 'Lit planters', 'Hedging & borders'],
+			ta: ['பெரிய கல் தளம்', 'புல்வெளி & சிறப்பு மரம்', 'நீர்க் கால்வாய்', 'ஒளியூட்டப்பட்ட செடித் தொட்டிகள்', 'வேலி & எல்லைச் செடிகள்']
+		},
+		cover: p('ramavilas-1', {
+			en: 'Villa forecourt at dusk: stone paving, a curved lawn and a frangipani tree',
+			ta: 'மாலையில் வில்லா முன்முற்றம்: கல் தளம், வளைந்த புல்வெளி, நாகசம்பக மரம்'
+		}),
+		gallery: [
+			p('ramavilas-2', { en: 'Lit planter running the length of the compound wall at night', ta: 'இரவில் சுற்றுச்சுவர் முழுவதும் ஒளியூட்டப்பட்ட செடித் தொட்டி' }),
+			p('ramavilas-3', { en: 'Water channel beside a stone-clad wall, with the lawn and frangipani beyond', ta: 'கல் பதித்த சுவரோரம் நீர்க் கால்வாய், அப்பால் புல்வெளியும் நாகசம்பக மரமும்' }),
+			p('ramavilas-4', { en: 'Stone side path between the villa and a hedge-lined wall', ta: 'வில்லாவுக்கும் வேலிச் சுவருக்கும் இடையே கல் பக்கப்பாதை' }),
+			p('ramavilas-5', { en: 'Paved path with dark inlay lines, hedges and a hill view', ta: 'கருப்புக் கோடுகள் பதித்த நடைபாதை, வேலிகள், மலைக் காட்சி' }),
+			p('ramavilas-6', { en: 'Lawn and tropical border seen from a covered verandah', ta: 'கூரையிட்ட தாழ்வாரத்திலிருந்து புல்வெளியும் வெப்பமண்டல எல்லைச் செடிகளும்' })
+		]
+	},
+	{
+		slug: 'palaniappan-residence',
+		order: 2,
+		featured: true,
+		category: 'residential',
+		title: { en: 'Thiru Palaniappan Residence', ta: 'திரு. பழனியப்பன் இல்லம்' },
+		location: { en: 'Tamil Nadu', ta: 'தமிழ்நாடு' },
+		summary: {
+			en: 'A tropical garden around a family home: open lawns crossed by stone paths, a timber pergola over a stone deck, a Buddha on a black granite plinth and a sculpted stone feature among palms and broad-leaf planting.',
+			ta: 'குடும்ப இல்லத்தைச் சுற்றிய வெப்பமண்டலத் தோட்டம்: கல் பாதைகள் கடக்கும் திறந்த புல்வெளிகள், கல் தளத்தின் மேல் மரப் பெர்கோலா, கருங்கிரானைட் பீடத்தில் புத்தர் சிலை, பனைகள் மற்றும் அகன்ற இலைச் செடிகளுக்கு நடுவே சிற்பக் கல் அமைப்பு.'
+		},
+		scope: {
+			en: ['Garden design', 'Lawn & stone paths', 'Pergola & deck', 'Sculpture & granite plinth', 'Tropical planting', 'Garden lighting'],
+			ta: ['தோட்ட வடிவமைப்பு', 'புல்வெளி & கல் பாதைகள்', 'பெர்கோலா & தளம்', 'சிற்பம் & கிரானைட் பீடம்', 'வெப்பமண்டல நடவு', 'தோட்ட விளக்குகள்']
+		},
+		cover: p('palaniappan-1', {
+			en: 'Buddha statue on a black granite plinth at the edge of a wide lawn',
+			ta: 'விரிந்த புல்வெளியின் ஓரத்தில் கருங்கிரானைட் பீடத்தில் புத்தர் சிலை'
+		}),
+		gallery: [
+			p('palaniappan-2', { en: 'Timber pergola over a stone deck beside the house', ta: 'வீட்டருகே கல் தளத்தின் மேல் மரப் பெர்கோலா' }),
+			p('palaniappan-3', { en: 'Sculpted stone feature on granite, with a paved path and garden lights', ta: 'கிரானைட் மேல் சிற்பக் கல் அமைப்பு, நடைபாதையும் தோட்ட விளக்குகளும்' }),
+			p('palaniappan-4', { en: 'Close view of the stone Buddha among broad-leaf planting', ta: 'அகன்ற இலைச் செடிகளுக்கு நடுவே கல் புத்தர் சிலையின் நெருக்கமான காட்சி' }),
+			p('palaniappan-5', { en: 'Flagstone path curving through the lawn past a granite planter', ta: 'கிரானைட் தொட்டியைக் கடந்து புல்வெளியில் வளைந்து செல்லும் கற்பலகைப் பாதை' }),
+			p('palaniappan-6', { en: 'Paved walk beside palms and a flowering border', ta: 'பனைகள் மற்றும் மலர் எல்லையோரம் கல் நடைபாதை' }),
+			p('palaniappan-7', { en: 'Aerial view of the finished garden', ta: 'முடிக்கப்பட்ட தோட்டத்தின் வான்வழிக் காட்சி' })
+		]
+	},
+	{
+		slug: 'amruth-residence-yercaud',
+		order: 3,
+		featured: true,
+		category: 'residential',
+		title: { en: 'Thiru Amruth Residence', ta: 'திரு. அம்ருத் இல்லம்' },
+		location: { en: 'Yercaud, Tamil Nadu', ta: 'ஏற்காடு, தமிழ்நாடு' },
+		summary: {
+			en: 'Hill-station lawns for a home in Yercaud: a broad driveway between fresh lawns, a stepping-stone path beside a gabion stone bench, and layered borders along the compound wall.',
+			ta: 'ஏற்காட்டில் உள்ள இல்லத்துக்கான மலைவாசத் தோட்டம்: புதிய புல்வெளிகளுக்கு இடையே அகன்ற வாகனப் பாதை, கேபியன் கல் இருக்கை அருகே படிக்கல் பாதை, சுற்றுச்சுவரோரம் அடுக்கு எல்லைச் செடிகள்.'
+		},
+		scope: {
+			en: ['Lawn turfing', 'Stepping-stone path', 'Shrub borders', 'Edging'],
+			ta: ['புல்வெளி அமைப்பு', 'படிக்கல் பாதை', 'செடி எல்லைகள்', 'விளிம்புகள்']
+		},
+		cover: p('yercaud-1', {
+			en: 'Stepping-stone path across a fresh lawn beside a gabion stone bench',
+			ta: 'கேபியன் கல் இருக்கை அருகே புதிய புல்வெளியில் படிக்கல் பாதை'
+		}),
+		gallery: [
+			p('yercaud-2', { en: 'Driveway to the gate between lawns and clipped shrubs', ta: 'புல்வெளிகளுக்கும் வடிவச் செடிகளுக்கும் இடையே வாயில் வரை வாகனப் பாதை' }),
+			p('yercaud-3', { en: 'Lawn and flowering borders along the compound wall', ta: 'சுற்றுச்சுவரோரம் புல்வெளியும் மலர் எல்லைகளும்' }),
+			p('yercaud-4', { en: 'Clipped shrubs and a foliage border near the gate', ta: 'நுழைவாயில் அருகே வடிவச் செடிகளும் இலை எல்லையும்' })
+		]
+	},
+	{
+		slug: 'roman-paver-driveways',
+		order: 4,
+		featured: true,
+		category: 'commercial',
+		title: { en: 'Roman Paver Driveways & Courtyards', ta: 'ரோமன் பேவர் வாகனப் பாதைகள் & முற்றங்கள்' },
+		location: { en: 'Tamil Nadu', ta: 'தமிழ்நாடு' },
+		summary: {
+			en: 'A selection of our paving work for homes, campuses and forecourts: interlocking pavers laid in bands, chequers, chevrons and inlaid square motifs, plus grass pavers that keep parking areas green.',
+			ta: 'இல்லங்கள், வளாகங்கள், முன்முற்றங்களுக்கான எங்கள் பேவர் பணிகளின் தொகுப்பு: பட்டைகள், சதுரங்கக் கட்டங்கள், V-வடிவங்கள், பதிக்கப்பட்ட சதுர வடிவங்களில் இன்டர்லாக்கிங் பேவர்கள், மேலும் வாகன நிறுத்துமிடங்களைப் பசுமையாக வைக்கும் புல் பேவர்கள்.'
+		},
+		scope: {
+			en: ['Interlocking pavers', 'Pattern design', 'Driveways & forecourts', 'Grass pavers', 'Edging & kerbs'],
+			ta: ['இன்டர்லாக்கிங் பேவர்கள்', 'வடிவ வடிவமைப்பு', 'வாகனப் பாதைகள் & முன்முற்றங்கள்', 'புல் பேவர்கள்', 'விளிம்புக் கற்கள்']
+		},
+		cover: p('pavers-1', {
+			en: 'Paver driveway with light inlay strips leading to a modern home at sunset',
+			ta: 'சூரிய அஸ்தமனத்தில் நவீன இல்லம் வரை வெளிர் பட்டைகள் பதித்த பேவர் வாகனப் பாதை'
+		}),
+		gallery: [
+			p('pavers-2', { en: 'Large forecourt laid in long grey and charcoal paver bands', ta: 'நீண்ட சாம்பல், கருநிறப் பேவர் பட்டைகளில் அமைக்கப்பட்ட பெரிய முன்முற்றம்' }),
+			p('pavers-3', { en: 'Aerial view of a campus forecourt with inlaid square motifs', ta: 'பதிக்கப்பட்ட சதுர வடிவங்களுடன் வளாக முன்முற்றத்தின் வான்வழிக் காட்சி' }),
+			p('pavers-4', { en: 'College forecourt with light square motifs in dark pavers', ta: 'கருநிறப் பேவர்களில் வெளிர் சதுர வடிவங்களுடன் கல்லூரி முன்முற்றம்' }),
+			p('pavers-5', { en: 'Long driveway with light chevron bands, lined with planting', ta: 'இருபுறமும் செடிகளுடன், வெளிர் V-வடிவப் பட்டைகள் கொண்ட நீண்ட வாகனப் பாதை' }),
+			p('pavers-6', { en: 'Grass pavers with turf growing through the open cells', ta: 'திறந்த கட்டங்களில் புல் வளரும் புல் பேவர்கள்' }),
+			p('pavers-7', { en: 'Paved patio with a square inlay, lit at night', ta: 'இரவில் ஒளியூட்டப்பட்ட, சதுரப் பதிப்புடன் கூடிய கல் முற்றம்' }),
+			p('pavers-8', { en: 'Curving paver drive climbing a landscaped slope', ta: 'நிலவடிவமைக்கப்பட்ட சரிவில் ஏறும் வளைந்த பேவர் பாதை' }),
+			p('pavers-9', { en: 'Grey paver driveway with lighter bands between planted edges', ta: 'செடி ஓரங்களுக்கு இடையே வெளிர் பட்டைகளுடன் சாம்பல் பேவர் வாகனப் பாதை' }),
+			p('pavers-10', { en: 'Mixed grey square pavers in a gated courtyard', ta: 'வாயிலுடன் கூடிய முற்றத்தில் கலப்புச் சாம்பல் சதுரப் பேவர்கள்' }),
+			p('pavers-11', { en: 'Charcoal pavers with white stripes along a boundary wall', ta: 'சுற்றுச்சுவரோரம் வெள்ளைப் பட்டைகளுடன் கருநிறப் பேவர்கள்' })
+		]
+	},
+	{
+		slug: 'villa-garden-transformation',
+		order: 5,
 		featured: true,
 		category: 'residential',
 		title: { en: 'Villa Garden Transformation', ta: 'வில்லா தோட்ட மாற்றம்' },
@@ -271,7 +411,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'courtyard-water-garden',
-		order: 2,
+		order: 6,
 		featured: true,
 		category: 'residential',
 		title: { en: 'Courtyard Water Garden', ta: 'முற்ற நீர்த் தோட்டம்' },
@@ -295,7 +435,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'campus-green-corridor',
-		order: 3,
+		order: 7,
 		featured: true,
 		category: 'commercial',
 		title: { en: 'Campus Green Corridor', ta: 'வளாகப் பசுமை நடைபாதை' },
@@ -316,7 +456,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'residence-lawns',
-		order: 4,
+		order: 8,
 		featured: true,
 		category: 'residential',
 		title: { en: 'Hillside Residence Lawns', ta: 'மலையோர இல்லப் புல்வெளிகள்' },
@@ -340,7 +480,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'school-entrance-concept',
-		order: 5,
+		order: 9,
 		featured: true,
 		category: 'concept',
 		title: { en: 'School Entrance — 3D Concept', ta: 'பள்ளி நுழைவாயில் — 3D வடிவமைப்பு' },
@@ -361,7 +501,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'fountain-wall-concept',
-		order: 6,
+		order: 10,
 		featured: false,
 		category: 'concept',
 		title: { en: 'Fountain Wall — 3D Concept', ta: 'நீரூற்றுச் சுவர் — 3D வடிவமைப்பு' },
@@ -382,7 +522,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'garden-arch-walk',
-		order: 7,
+		order: 11,
 		featured: false,
 		category: 'residential',
 		title: { en: 'Garden Arch Walk', ta: 'தோட்ட வளைவு நடைபாதை' },
@@ -404,7 +544,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'prefab-garden-pavilion',
-		order: 8,
+		order: 12,
 		featured: false,
 		category: 'commercial',
 		title: { en: 'Pre-fabricated Garden Pavilion', ta: 'முன்தயாரிப்புத் தோட்ட மண்டபம்' },
@@ -428,7 +568,7 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'stone-path-borders',
-		order: 9,
+		order: 13,
 		featured: false,
 		category: 'residential',
 		title: { en: 'Stone Path & Flowering Borders', ta: 'கல் பாதை & மலர் எல்லைகள்' },
@@ -493,6 +633,9 @@ export const heroImage: Picture = p(
 	'50% 45%'
 );
 
+// The before/after slider on the home page uses the villa transformation.
+const transformationProject = projects.find((x) => x.before && x.after) ?? projects[0];
+
 export const seedContent: SiteContent = {
 	settings,
 	services,
@@ -500,8 +643,8 @@ export const seedContent: SiteContent = {
 	testimonials: [],
 	clients,
 	transformation: {
-		before: projects[0].before!,
-		after: projects[0].after!,
-		title: projects[0].title
+		before: transformationProject.before!,
+		after: transformationProject.after!,
+		title: transformationProject.title
 	}
 };
